@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Keep Up: Stay in Touch. Never lose touch again. A simple way to remember and prioritize the people who matter.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Keep Up — Stay in Touch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        .header-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+        }
+        .header-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .header-links a:hover {
+            color: #007AFF;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero-mark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-mark svg {
+            width: 100%;
+            height: 100%;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-size: 24px;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+        .value-prop {
+            font-size: 18px;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #007AFF;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            cursor: pointer;
+            border: none;
+        }
+        .cta-button:hover {
+            background: #0051D5;
+            transform: translateY(-1px);
+        }
+        .cta-button:active {
+            transform: translateY(0);
+        }
+        .price-line {
+            margin-top: 24px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 80px 20px;
+            background: #fafafa;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .feature-card {
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+        .feature-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: #007AFF;
+            fill: none;
+            stroke-width: 2;
+        }
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .feature-desc {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            padding: 80px 20px;
+        }
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .pricing-title {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .pricing-card:hover {
+            border-color: #007AFF;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.1);
+        }
+        .plan-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .plan-price {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .plan-price small {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+        }
+        .plan-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+        .plan-features {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        .plan-features li {
+            font-size: 15px;
+            color: #333;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        .plan-cta {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .plan-cta.primary {
+            background: #007AFF;
+            color: white;
+        }
+        .plan-cta.primary:hover {
+            background: #0051D5;
+            transform: translateY(-1px);
+        }
+        .plan-cta.secondary {
+            background: #f0f0f0;
+            color: #000;
+        }
+        .plan-cta.secondary:hover {
+            background: #e0e0e0;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background: #fafafa;
+            padding: 48px 20px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 80px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .footer-col a {
+            display: block;
+            color: #666;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #007AFF;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            .subtitle {
+                font-size: 20px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+            .pricing-title {
+                font-size: 24px;
+            }
+            .plan-price {
+                font-size: 36px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-links {
+                font-size: 12px;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">Keep Up</div>
+            <nav class="header-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-mark">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left circle (neutral) -->
+                    <circle cx="32" cy="50" r="18" fill="none" stroke="#999" stroke-width="2"/>
+                    <!-- Right circle (blue) -->
+                    <circle cx="68" cy="50" r="18" fill="none" stroke="#007AFF" stroke-width="2"/>
+                    <!-- Connecting curve -->
+                    <path d="M 50 40 Q 55 30, 60 35" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1>Keep Up</h1>
+            <p class="subtitle">Never lose touch again.</p>
+            <p class="value-prop">Add the people who matter. Set how often you want to reach out. Get a daily list of who you're overdue to contact. Works entirely on your device.</p>
+            <a href="#features" class="cta-button">See How It Works</a>
+            <p class="price-line">Free, with a $0.99 one-time Pro unlock.</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Simple. Powerful. Private.</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Person plus icon -->
+                            <circle cx="12" cy="8" r="3"/>
+                            <path d="M 12 14 Q 8 14, 8 18 L 16 18 Q 16 14, 12 14 Z"/>
+                            <line x1="16" y1="10" x2="22" y2="10"/>
+                            <line x1="19" y1="7" x2="19" y2="13"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Add People</h3>
+                    <p class="feature-desc">Add friends, family, and colleagues. Set how often you want to stay in touch with each.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Checkmark icon -->
+                            <path d="M 3 12 L 9 18 L 21 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Mark Contacted</h3>
+                    <p class="feature-desc">When you reach out, mark them as contacted. The clock resets automatically.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- List/bell icon -->
+                            <path d="M 3 6 L 21 6 M 5 12 L 19 12 M 7 18 L 17 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Daily Due List</h3>
+                    <p class="feature-desc">See who you're overdue to contact every day, sorted by who you're most behind on.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cloud icon -->
+                            <path d="M 6 16 Q 3 13, 3 9 Q 3 6, 6 6 Q 6 3, 10 3 Q 14 3, 16 6 Q 18 6, 19 8 Q 21 8, 21 11 Q 21 15, 18 16"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">iCloud Sync</h3>
+                    <p class="feature-desc">Your data syncs across all your Apple devices. Works offline when needed.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shield icon -->
+                            <path d="M 12 1 L 5 4 L 5 12 Q 5 18, 12 22 Q 19 18, 19 12 L 19 4 Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">100% Private</h3>
+                    <p class="feature-desc">No tracking, no ads, no third-party servers. Just your data, on your device.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Flame/streak icon -->
+                            <path d="M 12 2 Q 16 6, 16 11 Q 16 16, 12 18 Q 8 16, 8 11 Q 8 6, 12 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Stay Streaks</h3>
+                    <p class="feature-desc">Track your kept-in-touch streak. Share milestone cards to celebrate staying close.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-container">
+            <h2 class="pricing-title">Free. Simple. Optional Pro.</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Free</h3>
+                    <div class="plan-price">$0<small>/forever</small></div>
+                    <p class="plan-desc">Everything you need to stay in touch</p>
+                    <ul class="plan-features">
+                        <li>Unlimited people</li>
+                        <li>Daily due list</li>
+                        <li>Mark contacted</li>
+                        <li>Contact history</li>
+                        <li>Preset cadences</li>
+                        <li>Keep-in-touch streaks</li>
+                        <li>iCloud sync</li>
+                    </ul>
+                    <a class="plan-cta secondary" href="#features">
+                        See Features
+                    </a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="plan-name">Pro</h3>
+                    <div class="plan-price">$0.99<small>/one-time</small></div>
+                    <p class="plan-desc">Everything in Free, plus</p>
+                    <ul class="plan-features">
+                        <li>Per-person notes timeline</li>
+                        <li>Custom contact intervals</li>
+                        <li>Reconnect message suggestions</li>
+                        <li>No ads or tracking</li>
+                        <li>Lifetime access</li>
+                        <li>Cross-device sync</li>
+                    </ul>
+                    <a class="plan-cta primary" href="#features">
+                        Unlock Pro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>App</h3>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="footer-col">
+                <h3>Legal</h3>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <a href="mailto:s0533495227@gmail.com">s0533495227@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Keep Up — Stay in Touch. Made with care by Shimon Deitel.</p>
+        </div>
+    </footer>
+</body>
+</html>
